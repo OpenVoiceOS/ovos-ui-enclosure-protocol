@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1a1](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/tree/1.0.1a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/compare/1.0.0a4...1.0.1a1)
+
+**Merged pull requests:**
+
+- fix: drop the unused ovos-bus-client dependency [\#14](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/pull/14) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.0a4](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/tree/1.0.0a4) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/compare/1.0.0a3...1.0.0a4)
