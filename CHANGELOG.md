@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0a4](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/tree/1.0.0a4) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/compare/1.0.0a3...1.0.0a4)
+
+**Merged pull requests:**
+
+- ci: run checks on dev pushes [\#11](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/pull/11) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.0a3](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/tree/1.0.0a3) (2026-08-01)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/compare/1.0.0a2...1.0.0a3)
@@ -23,18 +31,6 @@
 **Breaking changes:**
 
 - refactor!: register\_core\_events + instantiated callback-kwarg listener [\#4](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/pull/4) ([JarbasAl](https://github.com/JarbasAl))
-
-## [0.0.1](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/tree/0.0.1) (2026-06-25)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/compare/0.0.1a2...0.0.1)
-
-## [0.0.1a2](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/tree/0.0.1a2) (2026-06-25)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/compare/887b9df4964975012bfd796b3eb8f73393d69e3e...0.0.1a2)
-
-**Merged pull requests:**
-
-- refactor: scope to listener side; producer moves to ovos-gui-api-client [\#2](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/pull/2) ([JarbasAl](https://github.com/JarbasAl))
 
 
 
