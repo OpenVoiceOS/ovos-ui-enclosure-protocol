@@ -33,7 +33,7 @@ strictly the legacy hardware-enclosure protocol.
 pip install ovos-ui-enclosure-protocol
 ```
 
-The only runtime dependency is `ovos-bus-client` (for the bus message types).
+The only runtime dependency is `ovos-spec-tools` (for the bus message types). The bus object comes from the caller.
 
 ## Implementing a listener
 
