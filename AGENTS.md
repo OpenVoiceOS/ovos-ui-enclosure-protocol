@@ -21,12 +21,13 @@ uv venv
 uv pip install --python .venv/bin/python --prerelease=allow -e ".[test]"
 .venv/bin/python -m pytest test/ --cov=ovos_ui_enclosure_protocol
 uvx ruff@0.15.22 check .
+uvx --from actionlint-py==1.7.12.24 actionlint -shellcheck= -pyflakes=
 python3 docs/check_examples.py
 ```
 
 - `.github/workflows/build-tests.yml` runs `pytest` on `test/` with the `test` extra.
 - `.github/workflows/coverage.yml` requires 80 percent coverage of `ovos_ui_enclosure_protocol`.
-- `.github/workflows/lint.yml` runs `ruff check`. The ruff version is in the shared workflow of `OpenVoiceOS/gh-automations`.
+- `.github/workflows/lint.yml` runs `ruff check` and `actionlint`, with the versions that `OpenVoiceOS/gh-automations` pins. Only an `actionlint` finding fails the job.
 - No workflow runs `docs/check_examples.py`. Run it after a change to the class or the documentation.
 
 ## Rules

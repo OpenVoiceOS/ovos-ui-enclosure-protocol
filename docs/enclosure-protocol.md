@@ -83,7 +83,7 @@ These callbacks run only while [mouth events](listener.md#mouth-events) are acti
 | `on_think` | `enclosure.mouth.think` | none | `mouth_think()` |
 | `on_listen` | `enclosure.mouth.listen` | none | `mouth_listen()` |
 | `on_smile` | `enclosure.mouth.smile` | none | `mouth_smile()` |
-| `on_viseme` | `enclosure.mouth.viseme` | not defined | none |
+| `on_viseme` | `enclosure.mouth.viseme` | `code`: a [viseme code](#viseme-codes) | none |
 | `on_viseme_list` | `enclosure.mouth.viseme_list` | `start`, `visemes` | `mouth_viseme(start, viseme_pairs)` |
 
 The producer also switches the gate: `activate_mouth_events()` sends `enclosure.mouth.events.activate`,
@@ -129,7 +129,7 @@ enclosure.mouth_text("hello")
 ```
 
 `EnclosureAPI` makes each command from the message that the call stack holds, so the command keeps that context.
-When the call stack holds no message, the context is `{"destination": "enclosure", "skill_id": skill_id}`.
+When the call stack holds no message, the context names `enclosure` as the destination and holds the `skill_id`.
 
 ## Viseme codes
 
