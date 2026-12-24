@@ -1,60 +1,64 @@
 # ovos-ui-enclosure-protocol
 
-The consumer/listener home of the legacy **Mark-1 hardware enclosure protocol**
-for OpenVoiceOS.
+<!-- agent-hint
+covers: what the library is, the install command, one listener example
+source: ovos_ui_enclosure_protocol/listener.py, ovos_ui_enclosure_protocol/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-The `enclosure.*` bus messages control the Mark-1 hardware enclosure: the LED
-eyes, the mouth/faceplate display, and the system LEDs. This package provides
-`EnclosureProtocolListener`, a consumer mix-in that a hardware enclosure plugin
-inherits to wire the `enclosure.*` subscriptions to overridable no-op handlers.
-[`ovos-PHAL-plugin-mk1`](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1)
-is the reference listener implementation.
-
-The producer side, `EnclosureAPI`, is the skill-facing helper that *emits*
-`enclosure.*`. It lives in
-[`ovos-gui-api-client`](https://github.com/OpenVoiceOS/ovos-gui-api-client)
-alongside `GUIInterface`, so `self.gui` and `self.enclosure` come from the same
-client.
-
-The enclosure protocol is **no longer a core abstraction**: `PHALPlugin` in
-`ovos-plugin-manager` no longer bakes in the `enclosure.*` handlers, and modern
-visual output is done through `GUIInterface` (OVOS-GUI-1). This package exists
-so hardware enclosure plugins keep a stable, dependency-light home for the
-listener side of the protocol. It does **not** reimplement GUI templates.
+This library is the listener side of the [OpenVoiceOS](https://github.com/OpenVoiceOS) enclosure protocol.
+An enclosure plugin gives `EnclosureProtocolListener` a messagebus client and one function for each event that its hardware shows.
+The events are the `enclosure.*` commands (LED eyes, mouth display, system) and seven speech and audio events.
 
 ## Install
 
 ```bash
-pip install ovos-ui-enclosure-protocol
+uv pip install --prerelease=allow ovos-ui-enclosure-protocol
 ```
 
-## Implementing a listener
+The `--prerelease=allow` flag is necessary because the stable release on PyPI has a different API.
+In that release, a plugin inherits the listener class. These pages describe the callback API of the prereleases.
+
+The package does not install a messagebus client. The plugin supplies one.
+
+## Example
 
 ```python
 from ovos_ui_enclosure_protocol import EnclosureProtocolListener
 
-class MyEnclosure(EnclosureProtocolListener):
-    def __init__(self, bus):
-        self.bus = bus
-        self.register_enclosure_namespace()
 
-    def on_eyes_color(self, message=None):
-        ...  # drive the hardware
+class MyEnclosure:
+    def __init__(self, bus):
+        self.listener = EnclosureProtocolListener(
+            bus=bus,
+            on_eyes_color=self.set_eye_color,
+            on_record_begin=self.show_listening,
+        )
+
+    def set_eye_color(self, message):
+        r, g, b = message.data["r"], message.data["g"], message.data["b"]
+        print("eye color", r, g, b)
+
+    def show_listening(self, message):
+        print("listening")
 
     def shutdown(self):
-        self.shutdown_enclosure_namespace()
+        self.listener.shutdown()
 ```
 
-Every handler defaults to a no-op, so a plugin only overrides the commands its
-hardware supports. `ovos-PHAL-plugin-mk1` is the reference listener
-implementation.
+The listener ignores an event that has no callback.
+The mouth animation callbacks, such as `on_talk`, run only while mouth events are active. Mouth events are inactive at the start.
 
 ## Documentation
 
-- [`docs/index.md`](docs/index.md): overview, install, listener guide.
-- [`docs/enclosure-protocol.md`](docs/enclosure-protocol.md): the full
-  `enclosure.*` message contract with producers and listeners.
+| Page | What you get there |
+| :--- | :--- |
+| [Write an enclosure listener](docs/listener.md) | The steps, the methods and the relation to `PHALPlugin` |
+| [Message contract](docs/enclosure-protocol.md) | Each callback, its bus topic, its data and the method that sends it |
+| [OVOS technical manual: GUI protocol](https://openvoiceos.github.io/beta-technical-manual/gui-protocol/) | Where the enclosure protocol sits among the display messages |
 
 ## License
 
-Apache-2.0
+[Apache-2.0](LICENSE)
