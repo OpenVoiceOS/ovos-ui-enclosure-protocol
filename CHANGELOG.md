@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1a2](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/tree/1.0.1a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/compare/1.0.1a1...1.0.1a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#16](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/pull/16) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.1a1](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/tree/1.0.1a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ui-enclosure-protocol/compare/1.0.0a4...1.0.1a1)
